@@ -1,21 +1,3 @@
-#!/usr/bin/env python3
-"""
-Executa os estudos de caso da Parte 3 do TP1.
-
-Uso recomendado para o resultado final:
-    python3 run_experiments.py --m 100000 --reps 10 --out-dir resultados
-
-Uso rapido para testar se tudo compila e roda:
-    python3 run_experiments.py --m 1000 --reps 1 --out-dir resultados_teste
-
-Saidas principais:
-    resultados.csv          tempos de todas as execucoes
-    medias.csv              tempo medio por cenario
-    tempo_medio.png         grafico de tempo medio
-    ocupacao/*.csv          ocupacao do buffer em uma execucao representativa
-    ocupacao/*.png          graficos de ocupacao do buffer
-"""
-
 from __future__ import annotations
 
 import argparse

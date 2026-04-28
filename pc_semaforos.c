@@ -1,8 +1,6 @@
 // Sistemas Distribuidos - Trabalho Pratico 1
 // Parte 3: Produtor-Consumidor multithreaded com buffer compartilhado e semaforos.
 // Compilar: gcc -O2 -Wall -Wextra -pedantic -std=c11 -pthread pc_semaforos.c -o pc_semaforos
-// Exemplo pequeno, imprimindo resultados: ./pc_semaforos 10 2 2 30 --print
-// Exemplo de benchmark, sem imprimir cada numero: ./pc_semaforos 100 4 1 100000 --quiet --occ ocupacao.csv
 
 #define _POSIX_C_SOURCE 200809L
 

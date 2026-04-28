@@ -16,8 +16,6 @@
 #include <time.h>
 #include <unistd.h>
 
-// A especificacao sugere mensagens de tamanho fixo. Aqui sao 20 bytes:
-// 19 caracteres decimais com zero a esquerda + '\0'.
 #define MSG_SIZE 20
 
 static int write_all(int fd, const void *buffer, size_t count) {
@@ -131,7 +129,6 @@ static void producer(int write_fd, unsigned long long amount) {
         current += delta;
     }
 
-    // Sentinela de fim, conforme especificacao.
     if (send_number(write_fd, 0) != 0) {
         perror("produtor: write sentinela");
         close(write_fd);
@@ -203,13 +200,13 @@ int main(int argc, char **argv) {
     }
 
     if (pid == 0) {
-        // Filho: consumidor. Fecha a ponta de escrita.
+        // Filho: consumidor. Fecha a ponta de escrita
         close(pipe_fd[1]);
         consumer(pipe_fd[0]);
         return EXIT_SUCCESS;
     }
 
-    // Pai: produtor. Fecha a ponta de leitura.
+    // Pai: produtor. Fecha a ponta de leitura
     close(pipe_fd[0]);
     producer(pipe_fd[1], amount);
 
